@@ -1,0 +1,465 @@
+/* ─── Restock Layout ─── */
+.restock-layout {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.sim-column,
+.impact-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* ─── Section Labels ─── */
+.sim-section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.875rem;
+}
+
+/* ─── Product Card ─── */
+.sim-product-card {
+    padding: 1.375rem;
+}
+
+.sim-select {
+    font-size: var(--font-size-base);
+}
+
+.sim-product-stats {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Stock Bar */
+.sim-stock-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.sim-stock-bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sim-stock-label {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.sim-stock-pct {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.sim-stock-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.sim-stock-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease;
+}
+
+.fill-safe {
+    background: linear-gradient(90deg, #059669, #34d399);
+}
+
+.fill-low {
+    background: linear-gradient(90deg, #d97706, #fbbf24);
+}
+
+.fill-critical {
+    background: linear-gradient(90deg, #dc2626, #f87171);
+}
+
+.sim-stock-text {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+}
+
+.sim-stock-num {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+}
+
+.sim-stock-max {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+/* Pricing Grid */
+.sim-pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.sim-pricing-item {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.75rem;
+}
+
+.sim-pricing-item.highlight {
+    background: var(--status-green-bg);
+    border-color: var(--status-green-border);
+}
+
+.spi-label {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+}
+
+.spi-value {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+.spi-green {
+    color: var(--status-green);
+}
+
+.spi-mono {
+    font-family: ui-monospace, monospace;
+    font-size: var(--font-size-sm);
+}
+
+/* ─── Quantity Card ─── */
+.sim-qty-card {
+    padding: 1.375rem;
+}
+
+.sim-qty-display {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.05em;
+    text-align: center;
+    margin-bottom: 1rem;
+    line-height: 1;
+}
+
+.sim-slider {
+    width: 100%;
+    accent-color: var(--accent-blue);
+    height: 4px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    margin-bottom: 0.375rem;
+}
+
+.sim-slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.sim-qty-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.sim-qty-input-label {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.sim-qty-input {
+    max-width: 100px;
+    font-weight: 600;
+}
+
+/* ─── Action Buttons ─── */
+.sim-action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.sim-sell-btn {
+    background: linear-gradient(135deg, #059669, #047857);
+    color: white;
+    padding: 0.875rem;
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+    transition: all var(--transition-base);
+}
+
+.sim-sell-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4);
+}
+
+.sim-restock-btn {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    padding: 0.875rem;
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-blue);
+    transition: all var(--transition-base);
+}
+
+.sim-restock-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* ─── Impact Card ─── */
+.impact-card {
+    padding: 1.375rem;
+}
+
+.impact-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    margin-bottom: 1.25rem;
+}
+
+.impact-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.impact-tab-section {}
+
+.impact-tab-label {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.875rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-sm);
+}
+
+.impact-tab-sell {
+    background: var(--status-green-bg);
+    color: var(--status-green-text);
+    border: 1px solid var(--status-green-border);
+}
+
+.impact-tab-restock {
+    background: var(--accent-blue-light);
+    color: var(--accent-blue);
+    border: 1px solid var(--accent-border);
+}
+
+.impact-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.impact-metric {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.875rem;
+}
+
+.im-label {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.375rem;
+    display: block;
+}
+
+.im-value {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+.im-green {
+    color: var(--status-green);
+}
+
+.im-red {
+    color: var(--status-red);
+}
+
+.impact-divider {
+    height: 1px;
+    background: var(--border-color);
+}
+
+/* ─── Transaction Log ─── */
+.txn-log-card {
+    padding: 1.375rem;
+}
+
+.txn-log-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.txn-count-badge {
+    margin-left: auto;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 0.1rem 0.5rem;
+}
+
+.txn-log-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.txn-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.txn-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0.875rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    transition: background-color var(--transition-fast);
+    animation: slideDown 0.2s ease;
+}
+
+.txn-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+}
+
+.dot-sale {
+    background: var(--status-green);
+}
+
+.dot-restock {
+    background: var(--accent-blue);
+}
+
+.txn-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.txn-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.txn-type-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+.badge-sale {
+    background: var(--status-green-bg);
+    color: var(--status-green-text);
+}
+
+.badge-restock {
+    background: var(--accent-blue-light);
+    color: var(--accent-blue);
+}
+
+.txn-meta {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.txn-amount {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.txn-amount-green {
+    color: var(--status-green);
+}
+
+.txn-amount-red {
+    color: var(--status-red);
+}
